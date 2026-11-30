@@ -29,8 +29,71 @@ $(document).ready(function() {
         });
     });
 
-    console.log("[INFO] 4 productos registrados y vinculados al motor de búsqueda.");
+    console.log("[INFO] Motor de filtros vinculado al catálogo dinámico.");
 });
+
+/* === SESIÓN 26: CARGA DE JSON Y GENERACIÓN DE REPORTES === */
+function inicializarCatalogoJSON() {
+    console.log("[JSON] Cargando base de datos data/productos.json...");
+
+    $.getJSON("data/productos.json", function(datosJSON) {
+        // getJSON ya convierte el texto recibido en objeto JavaScript.
+        // stringify/parse permiten demostrar explícitamente la serialización y el parseo.
+        const textoJSON = JSON.stringify(datosJSON);
+        const listaProductos = JSON.parse(textoJSON);
+        console.log("[JSON] Datos recibidos y parseados. Cantidad:", listaProductos.length);
+
+        const contenedorCatalogo = $("#catalogo-productos");
+        contenedorCatalogo.empty();
+
+        let sumaCapitalTotal = 0;
+        let sumaUnidadesTotal = 0;
+        let componenteCritico = null;
+
+        $.each(listaProductos, function(indice, producto) {
+            sumaCapitalTotal += producto.precio * producto.stock;
+            sumaUnidadesTotal += producto.stock;
+
+            if (componenteCritico === null || producto.stock < componenteCritico.stock) {
+                componenteCritico = producto;
+            }
+
+            contenedorCatalogo.append(`
+                <article class="tarjeta-prod" data-categoria="${producto.categoria}">
+                    <span class="badge-categoria">${producto.categoria}</span>
+                    <h3 class="nombre-hardware">${producto.nombre}</h3>
+                    <p class="specs-hardware">Marca oficial: ${producto.marca}</p>
+                    <div class="pie-tarjeta">
+                        <span class="precio-hardware">S/ ${producto.precio.toFixed(2)}</span>
+                        <span class="stock-info">Stock: ${producto.stock} unidades</span>
+                    </div>
+                    <button class="btn-accion-rojo btn-agregar-cotizacion"
+                            data-id="${producto.id}"
+                            data-nombre="${producto.nombre}"
+                            data-precio="${producto.precio}">
+                        + Agregar a Cotización
+                    </button>
+                </article>
+            `);
+        });
+
+        $("#kpi-modelos").text(listaProductos.length);
+        $("#kpi-unidades").text(sumaUnidadesTotal + " un.");
+        $("#kpi-capital").text("S/ " + sumaCapitalTotal.toLocaleString("es-PE", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }));
+        $("#kpi-critico").text(componenteCritico.nombre + " (" + componenteCritico.stock + " un.)");
+        console.log("[JSON] Tablero administrativo actualizado.");
+    }).fail(function() {
+        console.error("[JSON] Error al leer data/productos.json. Verifique la ruta y la sintaxis.");
+        $("#catalogo-productos").html(
+            '<p class="specs-hardware">No fue posible cargar el catálogo JSON.</p>'
+        );
+    });
+}
+
+inicializarCatalogoJSON();
 
 /* === ARCHIVO: js/app.js (Lógica completa de eventos y cálculo) === */
 // Arreglo en memoria RAM para almacenar la lista de componentes elegidos:
@@ -206,13 +269,13 @@ $("#form-pedido-cliente").on("submit", function(e) {
             // Cerramos modal, limpiamos formulario y vaciamos el carrito
             $("#modal-orden").fadeOut(200);
             $("#form-pedido-cliente")[0].reset();
-            carritoCotizacion = [];
-            $("#items-cotizacion").html('<li class="vacio">No has agregado componentes aún.</li>');
+            listaCotizacion = [];
+            $("#lista-carrito-items").html('<li class="carrito-vacio">No hay componentes en su cotización.</li>');
             $("#lbl-subtotal").text("S/ 0.00");
             $("#lbl-igv").text("S/ 0.00");
             $("#lbl-total").text("S/ 0.00");
-            $("#btn-carrito-conteo").text("Cotización (0)");
-            $("#panel-carrito").removeClass("abierto");
+            $("#contador-articulos").text("0");
+            $("#panel-carrito").removeClass("activo");
         },
         error: function(xhr, status, error) {
             // FASE 3: Se ejecuta si la conexión falló

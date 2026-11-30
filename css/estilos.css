@@ -315,6 +315,64 @@ body {
 }
 
 /* =========================================================================
+   ESTILOS DE LA SESIÓN 26: TABLERO DE REPORTES JSON
+   ========================================================================= */
+.tablero-reportes {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.cabecera-seccion {
+    margin-bottom: 15px;
+}
+
+.cabecera-seccion h2 {
+    color: #121212;
+    font-size: 1.25rem;
+}
+
+.cabecera-seccion p {
+    color: #4A5568;
+    font-size: 0.85rem;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.kpi-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #E50914;
+    border-radius: 5px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-titulo {
+    color: #4A5568;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.kpi-valor {
+    color: #121212;
+    font-size: 1.35rem;
+    margin-top: 5px;
+}
+
+.kpi-valor.rojo {
+    color: #E50914;
+}
+
+/* =========================================================================
    ESTILOS DE LA SESIÓN 23: PANEL FLOTANTE DEL CARRITO DE COTIZACIONES
    ========================================================================= */
 
