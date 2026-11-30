@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Base de datos de garantías oficiales de PC COMPANY E.I.R.L.-->
+<politicasGarantia>
+    <item>
+        <componente> Tarjetas Gráficas NVIDIA / AMD</componente>
+        <meses> 24 </meses>
+        <cobertura> Falla de Hardware, ventiladores y memoria VRAM. Cambio inmediato los primeros 30 dias </cobertura>
+    </item>
+
+
+    <item>
+        <componente>Procesadores Intel / AMD </componente>
+        <meses> 36 </meses>
+        <cobertura>Garantía del fabricante en caja original por sobrecalentamiento de fabrica (pines intactos) </cobertura>
+    </item>
+
+
+    <item>
+        <componente>Fuentes de poder certificas (gold / silver)</componente>
+        <meses>60 </meses>
+        <cobertura>Protección total contra picos de corriente y reemplazo de cableado modular </cobertura>
+    </item>
+
+
+</politicasGarantia>
