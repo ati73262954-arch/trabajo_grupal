@@ -49,15 +49,6 @@ $(document).ready(function() {
         $("#panel-carrito").removeClass("activo");
     });
 
-    $("#btn-finalizar-pedido").on("click", function() {
-        if (listaCotizacion.length === 0) {
-            alert("Agregue componentes a su cotización antes de confirmar la orden.");
-            return;
-        }
-
-        $("#modal-orden").fadeIn(200);
-    });
-
     $("#btn-cancelar-modal").on("click", function() {
         $("#modal-orden").fadeOut(200);
     });
@@ -178,6 +169,21 @@ $("#btn-cargar-xml").on("click", function() {
             alert("No se pudo leer el archivo XML. Verifica que exista en la ruta 'data/garantias.xml'");
         }
     });
+});
+
+
+/* === ARCHIVO: js/app.js (Manejador completo de las 4 fases) === */
+// ABRIR MODAL DESDE EL CARRITO
+$("#btn-procesar-orden").on("click", function() {
+    if (carritoCotizacion.length === 0) {
+        alert("El carrito está vacío. Agregue componentes antes de procesar su orden.");
+        return;
+    }
+    $("#modal-orden").fadeIn(200);
+});
+
+$("#btn-cancelar-modal").on("click", function() {
+    $("#modal-orden").fadeOut(200);
 });
 
 // ENVÍO DE FORMULARIO CON LAS 4 FASES DE AJAX
