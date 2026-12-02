@@ -29,18 +29,14 @@ $(document).ready(function() {
         });
     });
 
-    console.log("[INFO] Motor de filtros vinculado al catálogo dinámico.");
+    console.log("[INFO] Motor de filtros activo.");
 });
 
 /* === SESIÓN 26: CARGA DE JSON Y GENERACIÓN DE REPORTES === */
 function inicializarCatalogoJSON() {
     console.log("[JSON] Cargando base de datos data/productos.json...");
 
-    $.getJSON("data/productos.json", function(datosJSON) {
-        // getJSON ya convierte el texto recibido en objeto JavaScript.
-        // stringify/parse permiten demostrar explícitamente la serialización y el parseo.
-        const textoJSON = JSON.stringify(datosJSON);
-        const listaProductos = JSON.parse(textoJSON);
+    $.getJSON("data/productos.json", function(listaProductos) {
         console.log("[JSON] Datos recibidos y parseados. Cantidad:", listaProductos.length);
 
         const contenedorCatalogo = $("#catalogo-productos");
@@ -48,13 +44,13 @@ function inicializarCatalogoJSON() {
 
         let sumaCapitalTotal = 0;
         let sumaUnidadesTotal = 0;
-        let componenteCritico = null;
+        let componenteCritico = listaProductos[0];
 
         $.each(listaProductos, function(indice, producto) {
             sumaCapitalTotal += producto.precio * producto.stock;
             sumaUnidadesTotal += producto.stock;
 
-            if (componenteCritico === null || producto.stock < componenteCritico.stock) {
+            if (producto.stock < componenteCritico.stock) {
                 componenteCritico = producto;
             }
 
@@ -80,16 +76,12 @@ function inicializarCatalogoJSON() {
         $("#kpi-modelos").text(listaProductos.length);
         $("#kpi-unidades").text(sumaUnidadesTotal + " un.");
         $("#kpi-capital").text("S/ " + sumaCapitalTotal.toLocaleString("es-PE", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
+            minimumFractionDigits: 2
         }));
-        $("#kpi-critico").text(componenteCritico.nombre + " (" + componenteCritico.stock + " un.)");
+        console.log("[JSON] Componente con menos stock:", componenteCritico.nombre, componenteCritico.stock);
         console.log("[JSON] Tablero administrativo actualizado.");
     }).fail(function() {
-        console.error("[JSON] Error al leer data/productos.json. Verifique la ruta y la sintaxis.");
-        $("#catalogo-productos").html(
-            '<p class="specs-hardware">No fue posible cargar el catálogo JSON.</p>'
-        );
+        console.error("[JSON] Error al leer data/productos.json. Verifique sintaxis de comas y comillas.");
     });
 }
 
@@ -269,13 +261,13 @@ $("#form-pedido-cliente").on("submit", function(e) {
             // Cerramos modal, limpiamos formulario y vaciamos el carrito
             $("#modal-orden").fadeOut(200);
             $("#form-pedido-cliente")[0].reset();
-            listaCotizacion = [];
-            $("#lista-carrito-items").html('<li class="carrito-vacio">No hay componentes en su cotización.</li>');
+            carritoCotizacion = [];
+            $("#items-cotizacion").html('<li class="vacio">No has agregado componentes aún.</li>');
             $("#lbl-subtotal").text("S/ 0.00");
             $("#lbl-igv").text("S/ 0.00");
             $("#lbl-total").text("S/ 0.00");
-            $("#contador-articulos").text("0");
-            $("#panel-carrito").removeClass("activo");
+            $("#btn-carrito-conteo").text("Cotización (0)");
+            $("#panel-carrito").removeClass("abierto");
         },
         error: function(xhr, status, error) {
             // FASE 3: Se ejecuta si la conexión falló

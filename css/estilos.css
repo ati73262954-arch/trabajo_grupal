@@ -325,16 +325,16 @@ body {
     margin-bottom: 25px;
 }
 
-.cabecera-seccion {
+.tablero-reportes .cabecera-seccion {
     margin-bottom: 15px;
 }
 
-.cabecera-seccion h2 {
+.tablero-reportes .cabecera-seccion h2 {
     color: #121212;
     font-size: 1.25rem;
 }
 
-.cabecera-seccion p {
+.tablero-reportes .cabecera-seccion p {
     color: #4A5568;
     font-size: 0.85rem;
 }
