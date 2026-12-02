@@ -180,6 +180,20 @@ $("#btn-cargar-xml").on("click", function() {
     });
 });
 
+/* === ARCHIVO: js/app.js (Manejador completo de las 4 fases) === */
+// ABRIR MODAL DESDE EL CARRITO
+$("btn-finalizar-pedido").on("click", function() {
+    if (listaCotizacion.length === 0) {
+        alert("El carrito está vacío. Agregue componentes antes de procesar su orden.");
+        return;
+    }
+    $("#modal-orden").fadeIn(200);
+});
+
+$("#btn-cancelar-modal").on("click", function() {
+    $("#modal-orden").fadeOut(200);
+});
+
 // ENVÍO DE FORMULARIO CON LAS 4 FASES DE AJAX
 $("#form-pedido-cliente").on("submit", function(e) {
     e.preventDefault(); // Evitamos que la página se recargue
@@ -227,3 +241,4 @@ $("#form-pedido-cliente").on("submit", function(e) {
         }
     });
 });
+
