@@ -61,6 +61,28 @@
             <button class="btn-filtro" data-categoria="cpus">Procesadores (CPUs)</button>
         </section>
 
+        <!-- TABLERO DE REPORTES Y AUDITORÍA DE INVENTARIO -->
+        <section id="tablero-reportes" class="tablero-reportes">
+            <div class="cabecera-seccion">
+                <h2>Reporte Administrativo de Almacén (JSON API)</h2>
+                <p>Métricas de capital y disponibilidad procesadas dinámicamente.</p>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-titulo">Modelos en Catálogo</span>
+                    <strong id="kpi-modelos" class="kpi-valor">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-titulo">Total Unidades Físicas</span>
+                    <strong id="kpi-unidades" class="kpi-valor">0 un.</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-titulo">Capital en Inventario</span>
+                    <strong id="kpi-capital" class="kpi-valor rojo">S/ 0.00</strong>
+                </div>
+            </div>
+        </section>
+
         <!-- 2. CATALAGO DE PRODUCTOS (REJILLA DE HARDWARE) -->
         <section id="catalogo-productos" class = "grid-productos">
             <!--TARJETA 1: TARGETA GRAFICA -->

@@ -29,8 +29,63 @@ $(document).ready(function() {
         });
     });
 
-    console.log("[INFO] 4 productos registrados y vinculados al motor de búsqueda.");
+    console.log("[INFO] Motor de filtros activo.");
 });
+
+/* === SESIÓN 26: CARGA DE JSON Y GENERACIÓN DE REPORTES === */
+function inicializarCatalogoJSON() {
+    console.log("[JSON] Cargando base de datos data/productos.json...");
+
+    $.getJSON("data/productos.json", function(listaProductos) {
+        console.log("[JSON] Datos recibidos y parseados. Cantidad:", listaProductos.length);
+
+        const contenedorCatalogo = $("#catalogo-productos");
+        contenedorCatalogo.empty();
+
+        let sumaCapitalTotal = 0;
+        let sumaUnidadesTotal = 0;
+        let componenteCritico = listaProductos[0];
+
+        $.each(listaProductos, function(indice, producto) {
+            sumaCapitalTotal += producto.precio * producto.stock;
+            sumaUnidadesTotal += producto.stock;
+
+            if (producto.stock < componenteCritico.stock) {
+                componenteCritico = producto;
+            }
+
+            contenedorCatalogo.append(`
+                <article class="tarjeta-prod" data-categoria="${producto.categoria}">
+                    <span class="badge-categoria">${producto.categoria}</span>
+                    <h3 class="nombre-hardware">${producto.nombre}</h3>
+                    <p class="specs-hardware">Marca oficial: ${producto.marca}</p>
+                    <div class="pie-tarjeta">
+                        <span class="precio-hardware">S/ ${producto.precio.toFixed(2)}</span>
+                        <span class="stock-info">Stock: ${producto.stock} unidades</span>
+                    </div>
+                    <button class="btn-accion-rojo btn-agregar-cotizacion"
+                            data-id="${producto.id}"
+                            data-nombre="${producto.nombre}"
+                            data-precio="${producto.precio}">
+                        + Agregar a Cotización
+                    </button>
+                </article>
+            `);
+        });
+
+        $("#kpi-modelos").text(listaProductos.length);
+        $("#kpi-unidades").text(sumaUnidadesTotal + " un.");
+        $("#kpi-capital").text("S/ " + sumaCapitalTotal.toLocaleString("es-PE", {
+            minimumFractionDigits: 2
+        }));
+        console.log("[JSON] Componente con menos stock:", componenteCritico.nombre, componenteCritico.stock);
+        console.log("[JSON] Tablero administrativo actualizado.");
+    }).fail(function() {
+        console.error("[JSON] Error al leer data/productos.json. Verifique sintaxis de comas y comillas.");
+    });
+}
+
+inicializarCatalogoJSON();
 
 /* === ARCHIVO: js/app.js (Lógica completa de eventos y cálculo) === */
 // Arreglo en memoria RAM para almacenar la lista de componentes elegidos:
