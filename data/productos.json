@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "nombre": "NVIDIA GeForce RTX 4070 SUPER",
+    "categoria": "gpus",
+    "etiqueta": "Tarjeta Gráfica",
+    "specs": "12 GB GDDR6X, 192-bits, Arquitectura Ada Lovelace para gaming",
+    "precio": 3450,
+    "stock": 8,
+    "marca": "NVIDIA"
+  },
+  {
+    "id": "2",
+    "nombre": "Intel Core i7-14700K 20-Core",
+    "categoria": "cpus",
+    "etiqueta": "Procesador",
+    "specs": "Hasta 5.6 GHz turbo, socket LGA1700, ideal para edición y arquitectura de SW",
+    "precio": 1890,
+    "stock": 14,
+    "marca": "Intel"
+  },
+  {
+    "id": "3",
+    "nombre": "AMD Radeon RX 7800 XT 16GB",
+    "categoria": "gpus",
+    "etiqueta": "Tarjeta Gráfica",
+    "specs": "16 GB GDDR6, 256-bits, Arquitectura RDNA 3 con DisplayPort 2.1",
+    "precio": 2890,
+    "stock": 5,
+    "marca": "AMD"
+  },
+  {
+    "id": "4",
+    "nombre": "AMD Ryzen 7 7800X3D 8-Core",
+    "categoria": "cpus",
+    "etiqueta": "Procesador",
+    "specs": "Tecnología 3D V-Cache de 96MB, socket AM5, líder en rendimiento gaming",
+    "precio": 2150,
+    "stock": 10,
+    "marca": "AMD"
+  },
+  {
+    "id": "5",
+    "nombre": "Corsair Vengeance DDR5 32GB (2x16GB)",
+    "categoria": "ram",
+    "etiqueta": "Memoria RAM",
+    "specs": "6000 MHz CL36, disipador de aluminio anodizado, perfil Intel XMP / AMD EXPO",
+    "precio": 640,
+    "stock": 23,
+    "marca": "Corsair"
+  },
+  {
+    "id": "6",
+    "nombre": "Samsung 990 PRO SSD NVMe 1TB",
+    "categoria": "almacenamiento",
+    "etiqueta": "Almacenamiento",
+    "specs": "PCIe 4.0 M.2 2280, lectura hasta 7450 MB/s para carga ultrarrápida",
+    "precio": 490,
+    "stock": 20,
+    "marca": "Samsung"
+  }
+]

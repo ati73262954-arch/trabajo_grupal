@@ -52,144 +52,108 @@
 
     <!-- 3. CUERPO PRINCIPAL DEL SITIO -->
     <main class="contenedor-ancho contenedor-principal">
-        
+
+        <!-- 0. TABLERO DE REPORTES ADMINISTRATIVO (SESIÓN 26 - JSON) -->
+        <section id="tablero-reportes" class="tablero-reportes">
+            <div class="cabecera-tablero">
+                <h2>📊 Tablero de Reportes de Inventario (Tiempo Real - JSON)</h2>
+                <span class="badge-live">Sincronizado vía Ajax</span>
+            </div>
+            <div class="grid-kpis">
+                <div class="tarjeta-kpi">
+                    <span class="kpi-titulo">Modelos en Catálogo</span>
+                    <strong id="kpi-modelos" class="kpi-valor">0</strong>
+                </div>
+                <div class="tarjeta-kpi">
+                    <span class="kpi-titulo">Unidades Físicas</span>
+                    <strong id="kpi-unidades" class="kpi-valor">0 un.</strong>
+                </div>
+                <div class="tarjeta-kpi">
+                    <span class="kpi-titulo">Capital en Inventario</span>
+                    <strong id="kpi-capital" class="kpi-valor">S/ 0.00</strong>
+                </div>
+                <div class="tarjeta-kpi kpi-alerta">
+                    <span class="kpi-titulo">⚠ Stock Crítico</span>
+                    <strong id="kpi-critico" class="kpi-valor-chico">Calculando...</strong>
+                </div>
+            </div>
+        </section>
+
         <!-- 1. BARRA DE BOTONES DE FILTRADO -->
         <section class="barra-filtros">
             <span class="etiqueta-filtro">Filtrar por Componente:</span>
             <button class="btn-filtro activo" data-categoria="todos">Todos los Productos</button>
-            <button class="btn-filtro" data-categoria="gpus">Tarjetas de Video (GPUs)</button>
-            <button class="btn-filtro" data-categoria="cpus">Procesadores (CPUs)</button>
+            <button class="btn-filtro" data-categoria="gpus">Tarjetas de Video</button>
+            <button class="btn-filtro" data-categoria="cpus">Procesadores</button>
+            <button class="btn-filtro" data-categoria="ram">Memorias RAM</button>
+            <button class="btn-filtro" data-categoria="almacenamiento">Almacenamiento</button>
         </section>
 
-        <!-- 2. CATALAGO DE PRODUCTOS (REJILLA DE HARDWARE) -->
-        <section id="catalogo-productos" class = "grid-productos">
-            <!--TARJETA 1: TARGETA GRAFICA -->
-            <article class = "tarjeta-prod" data-categoria = "gpus">
-                <span class = "badge-categoria">Tarjeta grafica</span>
-                <h3 class = "nombre-hardware">NVIDIA GeForce RTX 4070 SUPER</h3>
-                <p class = "specs-hardware">12 GB GDDR6X, 192-bits, Arquitectura Ada Lovelace para gaming</p>
-                <div class = "pie-tarjeta">
-                    <span class = "precio-hardware">S/ 3,450</span>
-                    <span class-info>Stock: 8 unidades</span>
-                </div>
-
-                <button class = "btn-accion-rojo btn-agregar-cotizacion"
-                data-id = "1" data-nombre = "NVIDIA GeForce RTX 4070 SUPER" data-precio = "3450.00">
-                  + Agregar a Cotización
-                </button>
-            </article>
-
-            <!--TARJETA 2: PROCESADOR INTEL -->
-            <article class = "tarjeta-prod" data-categoria = "cpus">
-                <span class = "badge-categoria">Procesador</span>
-                <h3 class = "nombre-hardware">intel core i7-14700K 20-core</h3>
-                <p class = "specs-hardware">Hasta 5.6 GHz turbo, socket LGA1700, ideal para edicion de videos y arquitectura de SW</p>
-                <div class = "pie-tarjeta">
-                    <span class = "precio-hardware">S/ 1,890</span>
-                    <span class-info>Stock: 14 unidades</span>
-                </div>
-
-                <button class = "btn-accion-rojo btn-agregar-cotizacion"
-                        data-id = "2"
-                        data-nombre = "intel core i7-14700K 20-core" 
-                        data-precio = "1890.00">
-                    + Agregar a Cotización
-                </button>
-            </article>
-             <!--TARJETA 3: TARJETA GRAFICA  AMD-->
-            <article class = "tarjeta-prod" data-categoria = "gpus">
-                <span class = "badge-categoria">Tarjeta grafica</span>
-                <h3 class = "nombre-hardware">AMD Radeon RX 7800 XTX</h3>
-                <p class = "specs-hardware">16 GB GDDR6, 256-bits, Arquitectura RDNA Display Port 2.1</p>
-                <div class = "pie-tarjeta">
-                    <span class = "precio-hardware">S/ 2,890</span>
-                    <span class-info>Stock: 5 unidades</span>
-                </div>
-
-                <button class = "btn-accion-rojo btn-agregar-cotizacion"
-                        data-id = "3"
-                        data-nombre = "AMD Radeon RX 7800 XTX"
-                        data-precio = "2890.00">
-                    + Agregar a Cotización
-                </button>
-            </article>
-
-            <!--TARJETA 4: PROCESADOR AMD RYZEN-->
-            <article class = "tarjeta-prod" data-categoria = "cpus">
-                <span class = "badge-categoria">Procesador</span>
-                <h3 class = "nombre-hardware">AMD Ryzen 7 7800X3D 8-core</h3>
-                <p class = "specs-hardware">Tecnologia V-caché de 96MB, socket AM5, lider en rendimiento gaming</p>
-                <div class = "pie-tarjeta">
-                    <span class = "precio-hardware">S/ 2,150</span>
-                    <span class-info>Stock: 10 unidades</span>
-                </div>
-                    <button class = "btn-accion-rojo btn-agregar-cotizacion"
-                        data-id = "4"
-                        data-nombre = "AMD Ryzen 7 7800X3D 8-core"
-                        data-precio = "2150.00">
-                    + Agregar a Cotización
-                </button>
-            </article>
+        <!-- 2. CATÁLOGO DE PRODUCTOS (SE GENERA DINÁMICAMENTE DESDE data/productos.json) -->
+        <section id="catalogo-productos" class="grid-productos">
+            <p class="cargando-json">Cargando inventario desde data/productos.json...</p>
         </section>
-        <!--Seccion garantias cargada via xml-->
-        <section class = "seccion-garantias">
-            <div class = "cabecera-seccion">
-                <h2>Poliza de Garantía oficial de PC COMPANY E.I.R.L</h2>
-                <P>Datos consultados en tiempo real mediante ajax</P>
-                <button id = "btn-cargar-xml" class = "btn-rojo">Consultar Garantías Tecnicas</button>
-                    <table id = "tabla-garantias" class = "tabla-datos" style = "display: none;">
-                        <thead>
-                            <tr>
-                                <th>Linea de Hardware</th>
-                                <th>Periodo (meses)</th>
-                                <th>Terminos de cobertura</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Aqui se inyectaran las filas leidas del XML -->
-                        </tbody>
-                    </table>
+
+        <!-- 3. SECCIÓN DE GARANTÍAS CARGADA VÍA XML -->
+        <section class="seccion-garantias">
+            <div class="cabecera-seccion">
+                <h2>Póliza de Garantía oficial de PC COMPANY E.I.R.L</h2>
+                <p>Datos consultados en tiempo real mediante ajax</p>
+                <button id="btn-cargar-xml" class="btn-rojo">Consultar Garantías Técnicas</button>
+                <table id="tabla-garantias" class="tabla-datos" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Línea de Hardware</th>
+                            <th>Periodo (meses)</th>
+                            <th>Términos de cobertura</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Aquí se inyectarán las filas leídas del XML -->
+                    </tbody>
+                </table>
             </div>
         </section>
+
     </main>
 
     <!-- VENTANA MODAL PARA DATOS DEL CLIENTE DE PC COMPANY -->
-<div id="modal-orden" class="modal-fondo" style="display:none;">
-    <div class="modal-caja">
-        <h3>Finalizar Cotización / Pedido</h3>
-        <p>Complete sus datos para emitir su orden de despacho en Chiclayo:</p>
-        
-        <form id="form-pedido-cliente">
-            <div class="campo">
-                <label>Nombre Completo / Razón Social:</label>
-                <input type="text" name="cliente_nombre" required placeholder="Ej. Juan Pérez o Tech SAC">
-            </div>
-            <div class="campo">
-                <label>DNI o RUC:</label>
-                <input type="text" name="cliente_documento" required maxlength="11" placeholder="8 u 11 dígitos">
-            </div>
-            <div class="campo">
-                <label>Teléfono Celular:</label>
-                <input type="tel" name="cliente_telefono" required placeholder="978000000">
-            </div>
-            <div class="campo">
-                <label>Dirección de Entrega:</label>
-                <input type="text" name="cliente_direccion" required placeholder="Av. Balta 123, Chiclayo">
-            </div>
+    <div id="modal-orden" class="modal-fondo" style="display:none;">
+        <div class="modal-caja">
+            <h3>Finalizar Cotización / Pedido</h3>
+            <p>Complete sus datos para emitir su orden de despacho en Chiclayo:</p>
+            
+            <form id="form-pedido-cliente">
+                <div class="campo">
+                    <label>Nombre Completo / Razón Social:</label>
+                    <input type="text" name="cliente_nombre" required placeholder="Ej. Juan Pérez o Tech SAC">
+                </div>
+                <div class="campo">
+                    <label>DNI o RUC:</label>
+                    <input type="text" name="cliente_documento" required maxlength="11" placeholder="8 u 11 dígitos">
+                </div>
+                <div class="campo">
+                    <label>Teléfono Celular:</label>
+                    <input type="tel" name="cliente_telefono" required placeholder="978000000">
+                </div>
+                <div class="campo">
+                    <label>Dirección de Entrega:</label>
+                    <input type="text" name="cliente_direccion" required placeholder="Av. Balta 123, Chiclayo">
+                </div>
 
-            <!-- Loader / Spinner de espera (oculto al inicio) -->
-            <div id="loader-orden" class="spinner-caja" style="display:none;">
-                <div class="spinner"></div>
-                <span>Transmitiendo orden al almacén de PC COMPANY...</span>
-            </div>
+                <!-- Loader / Spinner de espera (oculto al inicio) -->
+                <div id="loader-orden" class="spinner-caja" style="display:none;">
+                    <div class="spinner"></div>
+                    <span>Transmitiendo orden al almacén de PC COMPANY...</span>
+                </div>
 
-            <div class="modal-botones">
-                <button type="button" id="btn-cancelar-modal" class="btn-gris">Cancelar</button>
-                <button type="submit" id="btn-enviar-orden" class="btn-rojo">Confirmar y Emitir</button>
-            </div>
-        </form>
+                <div class="modal-botones">
+                    <button type="button" id="btn-cancelar-modal" class="btn-gris">Cancelar</button>
+                    <button type="submit" id="btn-enviar-orden" class="btn-rojo">Confirmar y Emitir</button>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
 
     <!-- 4. PIE DE PÁGINA CORPORATIVO -->
     <footer class="pie-pagina">
@@ -201,40 +165,39 @@
         </div>
     </footer>
 
-    <!-- PASO C: INVOCAMOS NUESTRO ARCHIVO DE PROGRAMACIÓN AL FINAL -->
-    <!-- Se coloca al final para garantizar que todo el HTML ya exista en la pantalla -->
+    <!-- 5. PANEL LATERAL DEL CARRITO -->
+    <aside id="panel-carrito" class="carrito-flotante">
+        <div class="cabecera-carrito">
+            <h3>Mi Cotización de Hardware</h3>
+            <button id="btn-cerrar-carrito" class="btn-cerrar">✕</button>
+        </div>
+        
+        <!-- Lista donde se dibujarán los productos agregados -->
+        <ul id="lista-carrito-items" class="lista-carrito">
+            <li class="carrito-vacio">No hay componentes en su cotización.</li>
+        </ul>
+
+        <!-- Resumen de liquidación económica -->
+        <div class="totales-carrito">
+            <div class="fila-total">
+                <span>Subtotal:</span>
+                <strong id="lbl-subtotal">S/ 0.00</strong>
+            </div>
+            <div class="fila-total">
+                <span>I.G.V. (18%):</span>
+                <strong id="lbl-igv">S/ 0.00</strong>
+            </div>
+            <div class="fila-total fila-gran-total">
+                <span>Total Liquidado:</span>
+                <strong id="lbl-total">S/ 0.00</strong>
+            </div>
+            <button id="btn-finalizar-pedido" class="btn-accion-rojo btn-ancho-completo">
+                Confirmar Orden de Compra
+            </button>
+        </div>
+    </aside>
+
+    <!-- SIEMPRE AL FINAL ANTES DE </body> -->
     <script src="js/app.js"></script>
-<!-- 2. PANEL LATERAL DEL CARRITO (Pegar antes de <script src="js/app.js">) -->
-<aside id="panel-carrito" class="carrito-flotante">
-    <div class="cabecera-carrito">
-        <h3>Mi Cotización de Hardware</h3>
-        <button id="btn-cerrar-carrito" class="btn-cerrar">✕</button>
-    </div>
-    
-    <!-- Lista donde se dibujarán los productos agregados -->
-    <ul id="lista-carrito-items" class="lista-carrito">
-        <li class="carrito-vacio">No hay componentes en su cotización.</li>
-    </ul>
-
-    <!-- Resumen de liquidación económica -->
-    <div class="totales-carrito">
-        <div class="fila-total">
-            <span>Subtotal:</span>
-            <strong id="lbl-subtotal">S/ 0.00</strong>
-        </div>
-        <div class="fila-total">
-            <span>I.G.V. (18%):</span>
-            <strong id="lbl-igv">S/ 0.00</strong>
-        </div>
-        <div class="fila-total fila-gran-total">
-            <span>Total Liquidado:</span>
-            <strong id="lbl-total">S/ 0.00</strong>
-        </div>
-        <button id="btn-finalizar-pedido" class="btn-accion-rojo btn-ancho-completo">
-            Confirmar Orden de Compra
-        </button>
-    </div>
-</aside>
-
 </body>
 </html>
