@@ -1,0 +1,13 @@
+# ARCHIVO DE CONFIGURACIÓN DEL SERVIDOR WEB APACHE
+# Proyecto: PC COMPANY E.I.R.L. | Sesión 27
+
+# Activamos el motor de reescritura de URLs:
+RewriteEngine On
+
+# Redirigimos automáticamente de HTTP a HTTPS:
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Evitamos que personas ajenas puedan ver
+# el listado de carpetas si falta index.html:
+Options -Indexes
